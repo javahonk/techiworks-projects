@@ -1,0 +1,9 @@
+type Query {
+  walks: [Walk!]!
+}
+
+type Walk {
+  id: ID!
+  title: String!
+  minutes: Int!
+}

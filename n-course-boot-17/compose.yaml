@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: workshop
+      POSTGRES_USER: ${DB_USER:?set DB_USER in the file .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in the file .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d workshop"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db:

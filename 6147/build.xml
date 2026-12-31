@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="herbs" default="war" basedir=".">
+
+    <property environment="env"/>
+    <property name="tomcat.home" value="${env.CATALINA_HOME}"/>
+    <property name="build.dir" value="build"/>
+    <property name="war.file" value="${build.dir}/herbs.war"/>
+
+    <path id="compile.path">
+        <fileset dir="${tomcat.home}/lib" includes="servlet-api.jar"/>
+        <fileset dir="lib" includes="*.jar"/>
+    </path>
+
+    <target name="check">
+        <available file="${tomcat.home}/lib/servlet-api.jar" property="tomcat.found"/>
+        <fail unless="tomcat.found"
+              message="No Tomcat in '${tomcat.home}'. Set CATALINA_HOME or use -Dtomcat.home=..."/>
+    </target>
+
+    <target name="compile" depends="check">
+        <mkdir dir="${build.dir}/classes"/>
+        <javac srcdir="src" destdir="${build.dir}/classes" classpathref="compile.path"
+               release="17" encoding="UTF-8" debug="true" includeantruntime="false"/>
+        <copy todir="${build.dir}/classes">
+            <fileset dir="src" excludes="**/*.java"/>
+        </copy>
+    </target>
+
+    <target name="war" depends="compile" description="Build herbs.war">
+        <war destfile="${war.file}" webxml="web/WEB-INF/web.xml">
+            <fileset dir="web" excludes="WEB-INF/web.xml"/>
+            <classes dir="${build.dir}/classes"/>
+            <lib dir="lib" includes="*.jar"/>
+        </war>
+    </target>
+
+    <target name="deploy" depends="war" description="Copy the WAR to Tomcat">
+        <copy file="${war.file}" todir="${tomcat.home}/webapps"/>
+    </target>
+
+    <target name="clean" description="Delete everything that was built">
+        <delete dir="${build.dir}"/>
+    </target>
+</project>

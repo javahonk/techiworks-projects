@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cities</title>
+  <link rel="stylesheet"
+        href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
+  <style>body { font-family: sans-serif; margin: 20px }</style>
+</head>
+<body>
+  <table id="cities" class="display">
+    <thead><tr><th>No.</th><th>City</th><th>People</th></tr></thead>
+  </table>
+  <script src="https://cdn.datatables.net/3.1.8/js/dataTables.min.js"></script>
+  <script>
+    new DataTable('#cities', {
+      serverSide: true,
+      processing: true,
+      ajax: '/api/cities',
+      columns: [
+        { data: 'id', name: 'id' },
+        { data: 'city', name: 'city', render: DataTable.render.text() },
+        { data: 'people', name: 'people' }
+      ]
+    });
+  </script>
+</body>
+</html>
