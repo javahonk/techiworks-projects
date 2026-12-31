@@ -55,6 +55,10 @@ Passwords and keys are never in the code. A project that needs one reads it from
 
 We build the projects on GitHub's own machines with Java 25 and Node.js 26. The workflow is [.github/workflows/run.yml](.github/workflows/run.yml): it runs on short-lived branches named `run/...`, which are deleted afterwards. There is no permanent build of `main`.
 
+## License
+
+You may use the code in your own projects, also at work: [MIT](LICENSE). Files that carry their own license header, such as the Maven wrapper (`mvnw`), keep that license.
+
 ## Something does not work?
 
 Write to us through the [contact page](https://techiworks.com/contact/) and name the folder, your Java version and the error message.
