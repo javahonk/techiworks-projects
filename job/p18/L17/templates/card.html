@@ -1,0 +1,12 @@
+{% extends "page.html" %}
+{% block content %}
+  <p>Due today: {{ left }}</p>
+  <h1>{{ card.front }}</h1>
+  <form action="/answer" method="post">
+    <input type="hidden" name="front" value="{{ card.front }}">
+    <input name="guess" aria-label="Your answer"
+           placeholder="Your answer" autocomplete="off"
+           autocapitalize="none" autofocus>
+    <button>Check</button>
+  </form>
+{% endblock %}

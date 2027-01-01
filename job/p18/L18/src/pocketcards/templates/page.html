@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Cards</title>
+  <style>
+    body {
+      font: 20px/1.5 system-ui, sans-serif; margin: 0 auto;
+      padding: 24px; max-width: 420px;
+    }
+    h1 { font-size: 40px; margin: 24px 0; }
+    input, button, .next {
+      box-sizing: border-box; width: 100%; font: inherit;
+      padding: 14px; border-radius: 10px;
+    }
+    input { border: 1px solid #888; margin-bottom: 12px; }
+    button, .next {
+      display: block; border: 0; background: #1d5fbf;
+      color: white; text-align: center;
+      text-decoration: none;
+    }
+    .right { color: #1d7a3a; }
+    .wrong { color: #a3301d; }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

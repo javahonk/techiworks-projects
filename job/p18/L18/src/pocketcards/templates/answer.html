@@ -1,0 +1,11 @@
+{% extends "page.html" %}
+{% block content %}
+  {% if right %}
+    <p class="right">Right!</p>
+  {% else %}
+    <p class="wrong">Not quite. You typed: {{ guess }}</p>
+  {% endif %}
+  <h1><span>{{ card.front }}</span><br>{{ card.back }}</h1>
+  <p>Box {{ card.box }}. This card comes back on {{ card.day.strftime("%A, %B %d") }}.</p>
+  <a class="next" href="/">Next card</a>
+{% endblock %}
