@@ -1,0 +1,3 @@
+module add --name=org.postgresql --resources=target/dependency/postgresql.jar --dependencies=java.se,jakarta.transaction.api
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql, driver-module-name=org.postgresql, driver-class-name=org.postgresql.Driver)
+data-source add --name=OrdersDS --jndi-name=java:jboss/datasources/OrdersDS --driver-name=postgresql --connection-url=jdbc:postgresql://localhost:5432/shop --user-name=shop --password=shop-test
