@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>shop</groupId>
+    <artifactId>coherence-bytes</artifactId>
+    <version>1.0.0</version>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- the free Community Edition -->
+        <dependency>
+            <groupId>com.oracle.coherence.ce</groupId>
+            <artifactId>coherence</artifactId>
+            <version>26.10</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <mainClass>shop.ByteCache</mainClass>
+                    <systemProperties>
+                        <!-- stay on this computer and write only warnings -->
+                        <systemProperty><key>coherence.wka</key><value>127.0.0.1</value></systemProperty>
+                        <systemProperty><key>coherence.log.level</key><value>2</value></systemProperty>
+                        <!-- classes that may be read from the cache -->
+                        <systemProperty><key>coherence.serialization.allowed</key><value>shop.Person</value></systemProperty>
+                    </systemProperties>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
