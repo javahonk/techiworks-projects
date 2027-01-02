@@ -1,6 +1,0 @@
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
-                  xmlns:r="http://example.com/rates">
-  <soapenv:Body>
-    <r:getRate><currency>USD</currency></r:getRate>
-  </soapenv:Body>
-</soapenv:Envelope>
