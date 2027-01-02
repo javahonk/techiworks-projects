@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Bike repair</title>
+</h:head>
+<h:body>
+  <h:form id="order">
+    <p>Name <h:inputText id="name" value="#{repair.name}"/></p>
+    <p>Bike <h:inputText id="bike" value="#{repair.bike}"/></p>
+    <p>Phone <h:inputText id="phone" value="#{repair.phone}"/></p>
+    <p>Hours <h:inputText id="hours" value="#{repair.hours}"/> <h:message id="hoursMsg" for="hours"/></p>
+    <h:commandButton id="send" value="Check my order">
+      <f:ajax execute="name" render="result"/>
+      <f:ajax execute="bike" render="result"/>
+      <f:ajax execute="phone" render="result"/>
+    </h:commandButton>
+    <h:panelGroup id="result" layout="block">
+      <p>#{repair.name}, #{repair.bike}, #{repair.phone}</p>
+      <p>Price: #{repair.price} dollars</p>
+    </h:panelGroup>
+  </h:form>
+</h:body>
+</html>

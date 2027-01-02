@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+<head>
+  <title>Bike repair</title>
+</head>
+<h:body>
+  <h:form id="order">
+    <p:inputText id="name" value="#{repair.name}" placeholder="Your name"/>
+    <p:commandButton id="send" value="Say hello" icon="pi pi-check" update="greeting"/>
+    <p><h:outputText id="greeting" value="#{repair.greeting}"/></p>
+  </h:form>
+</h:body>
+</html>

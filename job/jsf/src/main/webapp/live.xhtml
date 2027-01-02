@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Bike repair</title>
+</h:head>
+<h:body>
+  <h:form id="order">
+    <p>Hours <h:inputText id="hours" value="#{repair.hours}">
+      <f:ajax event="keyup" delay="300" render="price"/>
+    </h:inputText></p>
+    <p>Price: <h:outputText id="price" value="#{repair.price}"/> dollars</p>
+  </h:form>
+</h:body>
+</html>

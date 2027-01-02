@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Bike repair</title>
+</h:head>
+<h:body>
+  <h:form id="order">
+    <h:inputText id="name" value="#{repair.name}"/>
+    <h:commandButton id="send" value="Say hello">
+      <f:ajax execute="name" render=":greeting"/>
+    </h:commandButton>
+  </h:form>
+  <p><h:outputText id="greeting" value="#{repair.greeting}"/></p>
+</h:body>
+</html>

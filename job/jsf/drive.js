@@ -1,0 +1,13 @@
+const P=require('puppeteer-core');const S=require('path').resolve(process.argv[2]);
+(async()=>{const b=await P.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const B='http://localhost:8080/shop/';
+async function open(n){const p=await b.newPage();await p.setViewport({width:700,height:330,deviceScaleFactor:1.5});p.on('console',m=>console.log('  console '+m.type()+': '+m.text()));p.on('pageerror',e=>console.log('  page error: '+e.message));p.on('dialog',async d=>{console.log('  alert: '+d.message());await d.dismiss()});
+p.on('request',r=>{if(r.method()==='POST')console.log('  POST '+decodeURIComponent(r.postData()).replace(/jakarta\.faces\.ViewState=[^&]*/,'jakarta.faces.ViewState=...'))});
+p.on('response',async r=>{if(r.request().method()==='POST'){let t='';try{t=await r.text()}catch{}console.log('  answer '+r.status()+' '+r.headers()['content-type']+', '+t.length+' letters\n'+t.replace(/(ViewState[^>]*><!\[CDATA\[)[^\]]*/,'$1...'))}});
+console.log('#### jsf-'+n);const r=await p.goto(B+n,{waitUntil:'networkidle0'});console.log('  GET '+r.status()+', jsf script: '+(await p.$$eval('script[src]',a=>a.map(x=>x.getAttribute('src')).join(' ')))+', text: '+(await p.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,900));return p}
+const val=(p,s,v)=>p.type(s,v);const wait=()=>new Promise(r=>setTimeout(r,1200));const E=s=>'#order\\:'+s;
+const end=async(p,f)=>{await wait();console.log('  page now: '+(await p.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,900)+'   url '+p.url());await p.screenshot({path:S+'/'+f});await p.close()};
+for(const n of ['one.xhtml','plainhead.xhtml','nobody.xhtml','badid.xhtml','outside.xhtml','prime.xhtml','primeplain.xhtml']){try{const p=await open(n);if(await p.$(E('name'))){await val(p,E('name'),'Ann');await p.click(E('send'))}await end(p,n+'.png')}catch(e){console.log('  ERR '+e.message)}}
+for(const n of ['many.xhtml','forgot.xhtml','four.xhtml','fourreq.xhtml'])for(const h of n==='many.xhtml'?['3','three']:['3']){try{const p=await open(n);await val(p,E('name'),'Ann');await val(p,E('bike'),'City bike');await val(p,E('phone'),'555-0100');await p.focus(E('hours'));await p.keyboard.down('Control');await p.keyboard.press('a');await p.keyboard.up('Control');await val(p,E('hours'),h);await p.click(E('send'));await end(p,n+'-'+h+'.png')}catch(e){console.log('  ERR '+e.message)}}
+try{const p=await open('live.xhtml');await p.focus(E('hours'));await p.keyboard.down('Control');await p.keyboard.press('a');await p.keyboard.up('Control');await val(p,E('hours'),'12');await end(p,'live.png')}catch(e){console.log('  ERR '+e.message)}
+await b.close()})();
